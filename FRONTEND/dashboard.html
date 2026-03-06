@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | BuildWise</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body onload="if(localStorage.getItem('auth')!=='true') window.location.href='index.html'">
+    <div class="container">
+        <div class="glass-card">
+            <h3>Estimate Planner</h3>
+            <div class="input-grid">
+                <input list="cities" id="city" placeholder="Search Indian City...">
+                <datalist id="cities">
+                    <option value="Bangalore">
+                    <option value="Bhopal">
+                    <option value="Chennai">
+                    <option value="Delhi">
+                    <option value="Hyderabad">
+                    <option value="Jaipur">
+                    <option value="Kanpur">
+                    <option value="Kochi">
+                    <option value="Kolkata">
+                    <option value="Lucknow">
+                    <option value="Mumbai">
+                    <option value="Patna">
+                    <option value="Pune">
+                    <option value="Surat">
+                    <option value="Vizag">
+                </datalist>
+                <input id="area" type="number" placeholder="Area (sqft)">
+                <input id="floors" type="number" placeholder="Floors" value="1">
+                <select id="type">
+                    <option value="residential">Residential</option>
+                    <option value="commercial">Commercial</option>
+                    <option value="Industrial">Industrial</option>
+                </select>
+            </div>
+            <button onclick="generate()">Generate Estimate</button>
+        </div>
+
+        <div id="res-box" class="result" style="display: none;">
+            <div class="glass-card">
+                <div class="header-row">
+                    <h1 id="cost-val"></h1>
+                    <span class="ai-tag">AI Verified</span>
+                </div>
+                <p id="time-val"></p>
+                <div class="material-row">
+                    <div class="mat-card"><span>Cement/Bag</span><b id="m-c"></b></div>
+                    <div class="mat-card"><span>Steel/Kg</span><b id="m-s"></b></div>
+                    <div class="mat-card"><span>Sand/Cft</span><b id="m-sa"></b></div>
+                    <div class="mat-card"><span>Bricks/Pc</span><b id="m-b"></b></div>
+                </div>
+                <canvas id="chart"></canvas>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

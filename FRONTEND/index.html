@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BuildWise | Auth</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="center">
+    <div class="glass-card login-box">
+        <h2>BuildWise AI</h2>
+        <input type="text" id="user" placeholder="Username (admin)">
+        <input type="password" id="pass" placeholder="Password (test pass)">
+        <button onclick="doLogin()">Login</button>
+        <p id="err" class="error"></p>
+    </div>
+    <script>
+        async function doLogin() {
+            const username = document.getElementById('user').value;
+            const password = document.getElementById('pass').value;
+            const res = await fetch('http://127.0.0.1:8000/login', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({username, password})
+            });
+            if(res.ok) {
+                localStorage.setItem('auth', 'true');
+                window.location.href = 'dashboard.html';
+            } else { document.getElementById('err').innerText = "Access Denied"; }
+        }
+    </script>
+</body>
+</html>
